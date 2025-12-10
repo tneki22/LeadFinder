@@ -39,7 +39,10 @@ public class OrderService {
         order.setTitle(request.getTitle());
         order.setDescription(request.getDescription());
         order.setBudget(request.getBudget());
-        order.setDeadline(request.getDeadline());
+        // Convert LocalDate to LocalDateTime at start of day
+        if (request.getDeadline() != null) {
+            order.setDeadline(request.getDeadline().atStartOfDay());
+        }
         
         if (request.getProfessionId() != null) {
             Profession profession = professionRepository.findById(request.getProfessionId())
@@ -82,4 +85,3 @@ public class OrderService {
                 .stream().map(mapper::toDto).collect(Collectors.toList());
     }
 }
-

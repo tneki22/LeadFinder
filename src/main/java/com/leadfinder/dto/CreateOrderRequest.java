@@ -1,7 +1,7 @@
 package com.leadfinder.dto;
 import lombok.Data;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 @Data
 public class CreateOrderRequest {
@@ -9,7 +9,6 @@ public class CreateOrderRequest {
     private String title;
     private String description;
     private BigDecimal budget;
-    private LocalDateTime deadline;
+    private LocalDate deadline; // Changed from LocalDateTime to LocalDate
     private List<Long> tagIds;
 }
-

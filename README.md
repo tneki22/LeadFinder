@@ -27,10 +27,7 @@ A backend platform that matches freelancers with orders based on professions and
 
 ### API Usage Flow
 
-1. **Register a Freelancer:**
-   `POST /auth/register
-   ```
-   
+1. **Register a Freelancer:** `POST /auth/register`
    Body:
    ```json
    {
@@ -40,14 +37,9 @@ A backend platform that matches freelancers with orders based on professions and
    }
    ```
 
-2. **Login:**
-   `POST /auth/login
-   ```
-   (Returns JWT Token)
+2. **Login:** `POST /auth/login` (returns JWT token)
 
-3. **Update Freelancer Profile:**
-   `PUT /freelancers/me
-   ```
+3. **Update Freelancer Profile:** `PUT /freelancers/me`
    Headers: `Authorization: Bearer <token>`
    Body:
    ```json
@@ -58,12 +50,9 @@ A backend platform that matches freelancers with orders based on professions and
    }
    ```
 
-4. **Register a Customer:**
-   `POST /auth/register` (role: CUSTOMER)
+4. **Register a Customer:** `POST /auth/register` (role: CUSTOMER)
 
-5. **Create an Order (as Customer):**
-   `POST /orders
-   ```
+5. **Create an Order (as Customer):** `POST /orders`
    Headers: `Authorization: Bearer <customer_token>`
    Body:
    ```json
@@ -76,13 +65,40 @@ A backend platform that matches freelancers with orders based on professions and
    }
    ```
 
-6. **Get Recommended Orders (as Freelancer):**
-   `GET /freelancers/me/orders/recommended
-   ```
+6. **Get Recommended Orders (as Freelancer):** `GET /freelancers/me/orders/recommended`
    Headers: `Authorization: Bearer <freelancer_token>`
 
 ## Development
 
 - **Build:** `./mvnw clean package`
 - **Run Tests:** `./mvnw test`
+
+## Frontend (React + Vite + MUI)
+
+Located in `frontend/`.
+
+### Setup
+```bash
+cd frontend
+npm install
+```
+
+### Development
+```bash
+npm run dev
+```
+The dev server runs on `http://localhost:8889` and talks to backend at `http://localhost:8888`.
+
+### Build
+```bash
+npm run build
+```
+
+### Что реализовано во фронтенде
+- Публичная лента заказов (видна без входа).
+- Рекомендации для фрилансера («Подходящие мне») — после входа.
+- Модальное окно входа/регистрации (кнопки в шапке).
+- Профиль фрилансера: имя, bio, профессия, выбор тегов, сохранение.
+- Размещение заказа (доступно после входа; бэкенд проверяет роль заказчика).
+- Шапка: «Найти заказ», «Разместить заказ», профиль/выход.
 

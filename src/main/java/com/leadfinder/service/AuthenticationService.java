@@ -41,10 +41,12 @@ public class AuthenticationService {
         if (request.getRole() == Role.FREELANCER) {
             FreelancerProfile profile = new FreelancerProfile();
             profile.setUser(savedUser);
+            profile.setDisplayName(request.getDisplayName()); // Set nickname
             freelancerProfileRepository.save(profile);
         } else if (request.getRole() == Role.CUSTOMER) {
             CustomerProfile profile = new CustomerProfile();
             profile.setUser(savedUser);
+            profile.setName(request.getDisplayName()); // Set name for customer too
             customerProfileRepository.save(profile);
         }
 
@@ -69,4 +71,3 @@ public class AuthenticationService {
                 .build();
     }
 }
-
