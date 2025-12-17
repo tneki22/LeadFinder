@@ -25,8 +25,10 @@ public class OrderController {
     }
 
     @GetMapping
-    public ResponseEntity<List<OrderDto>> getAllOrders() {
-        return ResponseEntity.ok(orderService.getAllOrders());
+    public ResponseEntity<List<OrderDto>> getAllOrders(
+        @RequestParam(required = false) Long professionId,
+        @RequestParam(required = false) List<Long> tagIds
+    ) {
+        return ResponseEntity.ok(orderService.getAllOrders(professionId, tagIds));
     }
 }
-

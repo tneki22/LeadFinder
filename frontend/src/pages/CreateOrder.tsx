@@ -11,12 +11,14 @@ import {
 import { useEffect, useState } from 'react'
 import api from '../api/axios'
 import type { Profession, Tag } from '../types'
+import { useAuth } from '../context/AuthContext'
 
 interface CreateOrderProps {
   onRequireAuth: () => void
 }
 
 export default function CreateOrder({ onRequireAuth }: CreateOrderProps) {
+  const { user } = useAuth()
   const [professions, setProfessions] = useState<Profession[]>([])
   const [tags, setTags] = useState<Tag[]>([])
   const [professionId, setProfessionId] = useState<number | ''>('')
@@ -58,6 +60,12 @@ export default function CreateOrder({ onRequireAuth }: CreateOrderProps) {
   const handleSubmit = async () => {
     setError(null)
     setMessage(null)
+
+    if (user?.role === 'FREELANCER') {
+      setError('Измените роль на заказчика чтобы разместить заказ!')
+      return
+    }
+
     setSaving(true)
     try {
       await api.post('/orders', {
@@ -75,8 +83,10 @@ export default function CreateOrder({ onRequireAuth }: CreateOrderProps) {
       setDeadline('')
       setTagIds([])
     } catch (e: any) {
-      if (e?.response?.status === 401 || e?.response?.status === 403) {
+      if (e?.response?.status === 401) {
         onRequireAuth()
+      } else if (e?.response?.status === 403) {
+        setError('Измените роль на заказчика чтобы разместить заказ!')
       } else {
         setError(e?.response?.data?.error || 'Не удалось создать заказ (нужна роль заказчика)')
       }
@@ -92,6 +102,9 @@ export default function CreateOrder({ onRequireAuth }: CreateOrderProps) {
       </Typography>
 
       <Stack spacing={2}>
+        {user?.role === 'FREELANCER' && (
+          <Alert severity="info">Измените роль на заказчика чтобы разместить заказ!</Alert>
+        )}
         <TextField
           label="Заголовок"
           value={title}
@@ -162,7 +175,7 @@ export default function CreateOrder({ onRequireAuth }: CreateOrderProps) {
         {error && <Alert severity="error">{error}</Alert>}
 
         <Box display="flex" justifyContent="flex-end">
-          <Button variant="contained" onClick={handleSubmit} disabled={saving}>
+          <Button variant="contained" onClick={handleSubmit} disabled={saving || user?.role === 'FREELANCER'}>
             Опубликовать заказ
           </Button>
         </Box>

@@ -17,5 +17,7 @@ public class OrderDto {
     private LocalDateTime deadline;
     private ProfessionDto profession;
     private List<TagDto> tags;
+    private Long customerId;
+    private Long customerUserId;
 }
 

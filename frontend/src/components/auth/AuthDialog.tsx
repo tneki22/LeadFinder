@@ -26,6 +26,7 @@ export default function AuthDialog({ open, onClose }: AuthDialogProps) {
   const [tab, setTab] = useState<'login' | 'register'>('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [displayName, setDisplayName] = useState('')
   const [role, setRole] = useState<Role>('FREELANCER')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -33,6 +34,7 @@ export default function AuthDialog({ open, onClose }: AuthDialogProps) {
   const resetForm = () => {
     setEmail('')
     setPassword('')
+    setDisplayName('')
     setError(null)
   }
 
@@ -50,7 +52,12 @@ export default function AuthDialog({ open, onClose }: AuthDialogProps) {
         const { data } = await api.post('/auth/login', { email, password })
         login(data.token)
       } else {
-        const { data } = await api.post('/auth/register', { email, password, role })
+        const { data } = await api.post('/auth/register', { 
+            email, 
+            password, 
+            displayName, 
+            role 
+        })
         login(data.token, role)
       }
       handleClose()
@@ -91,16 +98,24 @@ export default function AuthDialog({ open, onClose }: AuthDialogProps) {
             fullWidth
           />
           {tab === 'register' && (
-            <TextField
-              select
-              label="Роль"
-              value={role}
-              onChange={(e) => setRole(e.target.value as Role)}
-              fullWidth
-            >
-              <MenuItem value="FREELANCER">Фрилансер</MenuItem>
-              <MenuItem value="CUSTOMER">Заказчик</MenuItem>
-            </TextField>
+            <>
+                <TextField
+                    label="Никнейм / Имя"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    fullWidth
+                />
+                <TextField
+                  select
+                  label="Роль"
+                  value={role}
+                  onChange={(e) => setRole(e.target.value as Role)}
+                  fullWidth
+                >
+                  <MenuItem value="FREELANCER">Фрилансер</MenuItem>
+                  <MenuItem value="CUSTOMER">Заказчик</MenuItem>
+                </TextField>
+            </>
           )}
           {error && <Alert severity="error">{error}</Alert>}
           <Box display="flex" justifyContent="flex-end" gap={1}>
@@ -116,4 +131,3 @@ export default function AuthDialog({ open, onClose }: AuthDialogProps) {
     </Dialog>
   )
 }
-

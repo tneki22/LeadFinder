@@ -34,7 +34,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       const role =
         (decoded.role as User['role']) ||
         (decoded.roles && Array.isArray(decoded.roles) ? decoded.roles[0] : undefined)
-      setUser({ email, role: role ?? undefined })
+      const id = decoded.userId as number | undefined
+      setUser({ email, role: role ?? undefined, id })
     } catch (e) {
       console.error('Invalid token', e)
       logout()

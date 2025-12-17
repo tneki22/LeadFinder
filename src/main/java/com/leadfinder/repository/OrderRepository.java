@@ -22,5 +22,11 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
            "GROUP BY o " +
            "ORDER BY COUNT(t) DESC, o.createdAt DESC")
     List<Order> findRecommendedOrders(@Param("professionId") Long professionId, @Param("tagIds") List<Long> tagIds);
-}
 
+    @Query("SELECT DISTINCT o FROM Order o " +
+           "LEFT JOIN o.tags t " +
+           "WHERE o.status = 'PUBLISHED' " +
+           "AND (:professionId IS NULL OR o.profession.id = :professionId) " +
+           "AND (:tagIds IS NULL OR t.id IN :tagIds)")
+    List<Order> findWithFilters(@Param("professionId") Long professionId, @Param("tagIds") List<Long> tagIds);
+}

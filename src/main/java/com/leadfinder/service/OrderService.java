@@ -80,8 +80,12 @@ public class OrderService {
                  .stream().map(mapper::toDto).collect(Collectors.toList());
     }
 
-    public List<OrderDto> getAllOrders() {
-        return orderRepository.findByStatus(OrderStatus.PUBLISHED)
+    public List<OrderDto> getAllOrders(Long professionId, List<Long> tagIds) {
+        if (professionId == null && (tagIds == null || tagIds.isEmpty())) {
+            return orderRepository.findByStatus(OrderStatus.PUBLISHED)
+                    .stream().map(mapper::toDto).collect(Collectors.toList());
+        }
+        return orderRepository.findWithFilters(professionId, tagIds)
                 .stream().map(mapper::toDto).collect(Collectors.toList());
     }
 }

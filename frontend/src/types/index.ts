@@ -3,6 +3,7 @@ export type Role = 'FREELANCER' | 'CUSTOMER' | 'ADMIN'
 export interface User {
   email: string
   role?: Role
+  id?: number
 }
 
 export interface AuthResponse {
@@ -31,6 +32,7 @@ export interface Order {
   deadline: string | null
   profession: Profession
   tags: Tag[]
+  customerUserId?: number
 }
 
 export interface FreelancerProfile {

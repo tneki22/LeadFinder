@@ -9,6 +9,14 @@ services:
       - POSTGRES_PASSWORD=password
     depends_on:
       - db
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "8889:80"
+    depends_on:
+      - app
   db:
     image: postgres:15
     environment:

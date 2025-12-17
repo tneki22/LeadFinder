@@ -1,6 +1,0 @@
-spring:
-  datasource:
-    url: jdbc:postgresql://db:5432/leadfinder
-    username: ${POSTGRES_USER}
-    password: ${POSTGRES_PASSWORD}
-

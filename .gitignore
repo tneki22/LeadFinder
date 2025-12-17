@@ -1,0 +1,30 @@
+# Maven / Java
+target/
+**/target/
+*.class
+*.log
+hs_err_pid*
+
+# Node / frontend
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+frontend/frontend/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+
+# Local notes for oral defense (do not commit)
+INFO-for-us.md
+INFO-for-us*.md
+

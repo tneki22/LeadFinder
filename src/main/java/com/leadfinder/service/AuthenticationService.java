@@ -50,7 +50,7 @@ public class AuthenticationService {
             customerProfileRepository.save(profile);
         }
 
-        var jwtToken = jwtService.generateToken(user);
+        var jwtToken = jwtService.generateToken(savedUser);
         return AuthenticationResponse.builder()
                 .token(jwtToken)
                 .build();
